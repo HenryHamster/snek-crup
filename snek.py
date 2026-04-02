@@ -1,7 +1,6 @@
 import curses
 from typing import Optional
 
-
 class SnakeGame:
     def __init__(self, width: int, height: int):
         """
@@ -13,14 +12,20 @@ class SnakeGame:
         - Snake moving right
         - Snake in the center
         """
-        pass
+        self.layout = [[" " for _ in range(width)] for _ in range(height)]
+        self.layout[height // 2][width // 2 - 1] = "O"
+        self.layout[height // 2][width // 2] = "O"
+        self.layout[height // 2][width // 2 + 1] = "O"
+        self.snake_head = (height // 2, width // 2 + 1)
+        self.snake_tail = (height // 2, width // 2 - 1)
+
 
     def grid(self) -> list[list[str]]:
         """
         Handles the display of the grid
         Should return a 2D list of characters
         """
-        return []
+        return self.layout
 
     def set_direction(self, key_input: Optional[str]):
         """
@@ -28,6 +33,7 @@ class SnakeGame:
         Assume input will either be w, a, s, d, or None
         """
         pass
+
 
     def do_step(self) -> bool:
         """
