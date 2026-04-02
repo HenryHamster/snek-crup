@@ -21,7 +21,7 @@ class SnakeGame:
         self.snake.append((height // 2, width // 2 - 1))
         self.snake.append((height // 2, width // 2))
         self.snake.append((height // 2, width // 2 + 1))
-        self.game_over = False
+        self.direction = (0, 1)
 
 
     def grid(self) -> list[list[str]]:
@@ -36,27 +36,15 @@ class SnakeGame:
         Set the direction.
         Assume input will either be w, a, s, d, or None
         """
-        vector = (0,0)
         if key_input == "w":
-            vector = (-1, 0)
+            self.direction = (-1, 0)
         elif key_input == "a":
-            vector = (0, -1)
+            self.direction = (0, -1)
         elif key_input == "s":
-            vector = (1, 0)
+            self.direction = (1, 0)
         elif key_input == "d":
-            vector = (0, 1)
-        snake_head =  self.snake[-1]
-        newHead = (snake_head[0] + vector[0], snake_head[1] + vector[1])
-        if self.validPos(newHead):
-            self.snake.append(newHead)
-            self.layout[newHead[0]][newHead[1]] = "O"
-        else:
-            print("Game over!")
-            self.game_over = True
-            return
-        #Remove and update tail
-        self.layout[self.snake[0][0]][self.snake[0][1]] = " "
-        self.snake.popleft()
+            self.direction = (0, 1)
+
 
 
     def validPos(self, position):
@@ -67,6 +55,16 @@ class SnakeGame:
         Performs a single step during 1 tick
         Return False if the game should end
         """
+        snake_head = self.snake[-1]
+        newHead = (snake_head[0] + self.direction[0], snake_head[1] + self.direction[1])
+        if self.validPos(newHead):
+            self.snake.append(newHead)
+            self.layout[newHead[0]][newHead[1]] = "O"
+        else:
+            return False
+        #Remove and update tail
+        self.layout[self.snake[0][0]][self.snake[0][1]] = " "
+        self.snake.popleft()
         return True
 
 
